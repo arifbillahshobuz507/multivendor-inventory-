@@ -14,3 +14,25 @@
         </div>
     </div>
 </div>
+
+<script>
+    async function SentOTP(){
+        let email=document.getElementById('email').value;
+        if(email.length===0){
+            errorToast("Email is required")
+        } else {
+            showLoader()
+            let res = await axios.post('/api/send-otp',{
+                email: email
+            })
+            hideLoader()
+            if(res.status===201 && res.data['status'] === 'success'){
+                sessionStorage.setItem('email',email)
+                successToast(res.data['message'])
+                window.location.href = '/verify-otp';
+            } else {
+                errorToast(res.data['message'])
+            }
+        }
+    }
+</script>

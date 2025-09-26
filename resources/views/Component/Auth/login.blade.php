@@ -13,9 +13,9 @@
                     <hr/>
                     <div class="float-end mt-3">
                         <span>
-                            <a class="text-center ms-3 h6" href="{{url('/userRegister')}}">Sign Up </a>
+                            <a class="text-center ms-3 h6" href="{{url('/register')}}">Sign Up </a>
                             <span class="ms-1">|</span>
-                            <a class="text-center ms-3 h6" href="{{url('/sendOtp')}}">Forget Password</a>
+                            <a class="text-center ms-3 h6" href="{{url('/send-otp')}}">Forget Password</a>
                         </span>
                     </div>
                 </div>
@@ -34,12 +34,13 @@
      } else{
          showLoader()
          let res = await axios.post('/api/login',{
-             email:email, password:password
+             email:email,
+             password:password
          })
          hideLoader()
          if(res.status===200 && res.data['status']==='success'){
                       successToast(res.data['message'])
-                      window.location.href="/userRegister";
+                      window.location.href="/";
          } else{
             errorToast(res.data['message']);
             }
