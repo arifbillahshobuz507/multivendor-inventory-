@@ -34,12 +34,13 @@
      } else{
          showLoader()
          let res = await axios.post('/api/login',{
-             email:email, password:password
+             email:email,
+             password:password
          })
          hideLoader()
          if(res.status===200 && res.data['status']==='success'){
                       successToast(res.data['message'])
-                      window.location.href="/dashboard";
+                      window.location.href="/";
          } else{
             errorToast(res.data['message']);
             }

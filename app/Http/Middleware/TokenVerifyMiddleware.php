@@ -19,7 +19,9 @@ class TokenVerifyMiddleware
     {
         $token = $request->cookie('token');
         $result = JWTToken::VerifyToken($token);
-        if(!$result){
+        if ($result === "unauthorized") {
+           return redirect('/login');
+        } else if(!$result){
             return response()->json([
                 'status' => 'Fail',
                 'message' => 'unauthorized'

@@ -132,7 +132,7 @@ class AuthController extends Controller
             Mail::to($email)->send(new OTPSend($otp,$user->title));
             $user->update(['otp' => $otp]);
             return response()->json([
-                'status' => 'Success',
+                'status' => 'success',
                 'message' => 'Please check your mail box!',
                 'otp' => $otp
             ], 201);
@@ -169,9 +169,8 @@ class AuthController extends Controller
             $token = JWTToken::CreateTokenForVerify($email, $user->id);
             $user->update(['otp' => '0']);
             return response()->json([
-                'status' => 'Success',
-                'message' => 'Otp verification successful!',
-                'token' => $token
+                'status' => 'success',
+                'message' => 'Otp verification successful!'
             ], 200)->cookie('token', $token, 525600);
         } catch (ValidationException $e) {
             return response()->json([
