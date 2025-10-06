@@ -19,14 +19,18 @@
                                 <label>Mobile Number</label>
                                 <input id="mobile" placeholder="Mobile" class="form-control" type="mobile"/>
                             </div>
-                            <div class="col-md-4 p-2">
+                            <div class="col-md-6 p-2">
                                 <label>Password</label>
                                 <input id="password" placeholder="User Password" class="form-control" type="password"/>
                             </div>
+                            <div class="col-md-6 p-2">
+                                <label>Confirm Password</label>
+                                <input id="cPassword" placeholder="User Password" class="form-control" type="password"/>
+                            </div>
                         </div>
                         <div class="row m-0 p-0">
-                            <div class="col-md-4 p-2">
-                                <button onclick="onRegistration()" class="btn mt-3 w-100  bg-gradient-primary">Complete</button>
+                            <div class="col-md-12 text-center p-2">
+                                <button onclick="onRegistration()" class="btn mt-3 w-50  bg-gradient-primary">Complete</button>
                             </div>
                         </div>
                     </div>
@@ -38,24 +42,33 @@
 <script>
     async function onRegistration(){
         let title = document.getElementById('title').value;
-        let phone = document.getElementById('phone').value;
+        let phone = document.getElementById('mobile').value;
         let email = document.getElementById('email').value;
         let password = document.getElementById('password').value;
+        let cPassword = document.getElementById('cPassword').value;
         if(title.length === 0){
             errorToast("Name is required")
         } else if (email.length ===0){
             errorToast("Email is required")
-        } else if (password.length ===0){
-            errorToast("Email is required")
+        }  else if (password.length === 0){
+            errorToast("Password is required")
+        }   else if (cPassword.length ===0){
+            errorToast("Confirm Password is required")
+        }  else if (password !== cPassword){
+            errorToast("Password and Confirm is Not Match")
         } else{
+            showLoader()
             let res = await axios.post('/api/register',{
                 title:title,
                 email:email,
                 password:password,
-                phone:mobile,
+                phone:phone,
             })
-            if(res.status){
-
+            hideLoader()
+            if(res.status === 201 && res.data['status'] === 'success'){
+                window.location= '/login'
+            } else{
+                errorToast(res.data['message'])
             }
         }
     }

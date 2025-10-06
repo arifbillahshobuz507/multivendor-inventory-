@@ -54,7 +54,7 @@ class AuthController extends Controller
                 'password' => $password
             ], 201);
             return response()->json([
-                'status' => 'Success',
+                'status' => 'success',
                 'message' => 'User Create successful!',
                 'data' => $user
             ], 201);
@@ -87,7 +87,7 @@ class AuthController extends Controller
                 return response()->json([
                     'status'  => 'failed',
                     'message' => 'unauthorized'
-                ], 401);
+                ], 200);
             }
             // frontend set this token.
             $token = JWTToken::CreateToken($email, $user->id);
@@ -200,11 +200,11 @@ class AuthController extends Controller
                 return response()->json([
                     'status'  => 'failed',
                     'message' => 'unauthorized'
-                ], 401);
+                ], 200);
             }
             $user->update(['password' => Hash::make($request->input('password'))]);
             return response()->json([
-                'status' => 'Success',
+                'status' => 'success',
                 'message' => 'Password Update Successful!'
             ], 200);
         } catch (ValidationException $e) {
@@ -227,6 +227,10 @@ class AuthController extends Controller
     {
         return  view('auth.login');
     }
+    public function userIndex():view
+    {
+        return  view('auth.login');
+    }
     public function userRegister():view
     {
         return  view('auth.register');
@@ -243,5 +247,10 @@ class AuthController extends Controller
     {
         return  view('auth.resetPassword');
     }
+    public function dashboard():view
+    {
+        return  view('auth.resetPassword');
+    }
+
 
 }
