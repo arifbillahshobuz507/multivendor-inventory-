@@ -29,7 +29,7 @@
             errorToast("Password and Confirm is Not Match")
         } else{
             showLoader()
-            let res = await axios.post('/api/reset-password',{
+            let res = await axios.post('/api/resetPassword',{
                 password:password,
             })
             hideLoader()

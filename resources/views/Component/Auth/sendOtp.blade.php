@@ -10,6 +10,14 @@
                     <br/>
                     <button onclick="SentOTP()"  class="btn w-100 float-end bg-gradient-primary">Next</button>
                 </div>
+                    <hr/>
+                    <div class="float-end text-end mt-3">
+                        <span>
+                            <a class="text-center ms-3 h6" href="{{url('/login')}}">Sign In</a>
+                            <span class="ms-1">|</span>
+                            <a class="text-center ms-3 h6" href="{{url('/register')}}">Sign Up </a>
+                        </span>
+                    </div>
             </div>
         </div>
     </div>
@@ -26,7 +34,7 @@
                 email: email
             })
             hideLoader()
-            if(res.status===201 && res.data['status'] === 'success'){
+            if(res.data['code'] === 200 && res.data['status'] === 'success'){
                 sessionStorage.setItem('email',email)
                 successToast(res.data['message'])
                 window.location.href = '/verify-otp';

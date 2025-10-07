@@ -33,6 +33,14 @@
                                 <button onclick="onRegistration()" class="btn mt-3 w-50  bg-gradient-primary">Complete</button>
                             </div>
                         </div>
+                        <hr/>
+                        <div class="float-end mt-3">
+                        <span>
+                            <a class="text-center ms-3 h6" href="{{url('/login')}}">Login </a>
+                            <span class="ms-1">|</span>
+                            <a class="text-center ms-3 h6" href="{{url('/send-otp')}}">Forget Password</a>
+                        </span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -68,10 +76,14 @@
                 phone:mobaile,
             })
             hideLoader()
-            if(res.status === 201 && res.data['status']==='success'){
+            if(res.data['code'] === 201 && res.data['status']==='success'){
                 window.location.href = '/login';
             } else{
                 errorToast(res.data['message'])
+                if(res.data.errors) {
+                    const firstError = Object.values(res.data.errors)[0][0];
+                    errorToast(firstError);
+                }
             }
         }
     }
