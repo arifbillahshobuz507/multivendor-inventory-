@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
-    <title>X-Bakery</title>
+    <title>Inventory Management system</title>
     <link rel="icon" type="image/x-icon" href="{{asset('/favicon.ico')}}" />
 @include('Admin.Partial.style')
 </head>

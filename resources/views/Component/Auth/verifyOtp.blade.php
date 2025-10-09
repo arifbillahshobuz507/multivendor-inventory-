@@ -10,11 +10,16 @@
                     <br/>
                     <button onclick="VerifyOtp()"  class="btn w-100 float-end bg-gradient-primary">Next</button>
                 </div>
+                <hr/>
+                <div class="float-end text-end mt-3">
+                        <span>
+                            <a class="text-center ms-3 h6" href="{{url('/send-otp')}}">Try agen</a>
+                        </span>
+                </div>
             </div>
         </div>
     </div>
 </div>
-
 <script>
     async function VerifyOtp(){
         let otp = document.getElementById('otp').value;
@@ -27,10 +32,9 @@
                 email: sessionStorage.getItem('email')
             })
             hideLoader()
-            if(res.status===200 && res.data['status']==='success'){
-                sessionStorage.clear();
+            if(res.data['code'] === 200 && res.data['status']==='success'){
                 successToast(res.data['message'])
-                window.location.href='/reset-password'
+                window.location.href='/api/resetPassword'
             } else {
                 errorToast(res.data['message'])
             }

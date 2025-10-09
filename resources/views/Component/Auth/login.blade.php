@@ -38,9 +38,9 @@
              password:password
          })
          hideLoader()
-         if(res.status===200 && res.data['status']==='success'){
+         if(res.data['code'] === 200 && res.data['status']==='success'){
                       successToast(res.data['message'])
-                      window.location.href="/";
+                      window.location.href="/api/resetPassword";
          } else{
             errorToast(res.data['message']);
             }

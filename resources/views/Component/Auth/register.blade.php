@@ -8,12 +8,12 @@
                     <div class="container-fluid m-0 p-0">
                         <div class="row m-0 p-0">
                             <div class="col-md-4 p-2">
-                                <label>Email Address</label>
-                                <input id="email" placeholder="User Email" class="form-control" type="email"/>
-                            </div>
-                            <div class="col-md-4 p-2">
                                 <label>Name</label>
                                 <input id="title" placeholder="First Name" class="form-control" type="text"/>
+                            </div>
+                            <div class="col-md-4 p-2">
+                                <label>Email Address</label>
+                                <input id="email" placeholder="User Email" class="form-control" type="email"/>
                             </div>
                             <div class="col-md-4 p-2">
                                 <label>Mobile Number</label>
@@ -25,13 +25,21 @@
                             </div>
                             <div class="col-md-6 p-2">
                                 <label>Confirm Password</label>
-                                <input id="cPassword" placeholder="User Confirm Password" class="form-control" type="password"/>
+                                <input id="cPassword" placeholder="User Password" class="form-control" type="password"/>
                             </div>
                         </div>
                         <div class="row m-0 p-0">
-                            <div class="col-md-12 p-2 text-center">
-                                <button onclick="onRegistration()" class="btn mt-3 w-30  bg-gradient-primary">Complete</button>
+                            <div class="col-md-12 text-center p-2">
+                                <button onclick="onRegistration()" class="btn mt-3 w-50  bg-gradient-primary">Complete</button>
                             </div>
+                        </div>
+                        <hr/>
+                        <div class="float-end mt-3">
+                        <span>
+                            <a class="text-center ms-3 h6" href="{{url('/login')}}">Login </a>
+                            <span class="ms-1">|</span>
+                            <a class="text-center ms-3 h6" href="{{url('/send-otp')}}">Forget Password</a>
+                        </span>
                         </div>
                     </div>
                 </div>
@@ -68,10 +76,14 @@
                 phone:mobaile,
             })
             hideLoader()
-            if(res.status === 201 && res.data['status']==='success'){
+            if(res.data['code'] === 201 && res.data['status']==='success'){
                 window.location.href = '/login';
             } else{
                 errorToast(res.data['message'])
+                if(res.data.errors) {
+                    const firstError = Object.values(res.data.errors)[0][0];
+                    errorToast(firstError);
+                }
             }
         }
     }
