@@ -40,7 +40,7 @@
          hideLoader()
          if(res.data['code'] === 200 && res.data['status']==='success'){
                       successToast(res.data['message'])
-                      window.location.href="/api/resetPassword";
+                      window.location.href="/api/dashboard";
          } else{
             errorToast(res.data['message']);
             }

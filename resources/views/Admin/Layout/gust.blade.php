@@ -19,9 +19,6 @@
 <div>
     @yield('content')
 </div>
-<script>
-
-</script>
-<script src="{{asset('Admin/Js/bootstrap.bundle.js')}}"></script>
+@include('Admin.Partial.script')
 </body>
 </html>
