@@ -129,7 +129,7 @@ class AuthController extends Controller
                 ], 401);
             }
             $otp = rand(10000000, 99999999);
-            Mail::to($email)->send(new OTPSend($otp,$user->title));
+//            Mail::to($email)->send(new OTPSend($otp,$user->title));
             $user->update(['otp' => $otp]);
             return response()->json([
                 'status' => 'success',
@@ -171,7 +171,7 @@ class AuthController extends Controller
             return response()->json([
                 'status' => 'success',
                 'message' => 'Otp verification successful!'
-            ], 200)->cookie('token', $token, 525600);
+            ], 200)->cookie('token', $token, 60*24*30);
         } catch (ValidationException $e) {
             return response()->json([
                 'status' => 'Fail',
@@ -190,6 +190,7 @@ class AuthController extends Controller
     public function resetPassword(Request $request)
     {
         try {
+            dd($request->cookie('token'));
             $request->validate([
                 'password' => 'required|min:8'
             ]);

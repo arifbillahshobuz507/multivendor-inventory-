@@ -17,3 +17,26 @@
         </div>
     </div>
 </div>
+
+<script>
+    async function ResetPass(){
+        let otp = document.getElementById('otp').value;
+        if(otp.length === 0){
+            errorToast("Otp is required")
+        }else {
+            showLoader()
+            let res = await axios.post('/api/verify-otp',{
+                otp: otp,
+                email: sessionStorage.getItem('email')
+            })
+            hideLoader()
+            if(res.status===200 && res.data['status']==='success'){
+                sessionStorage.clear();
+                successToast(res.data['message'])
+                window.location.href='/reset-password'
+            } else {
+                errorToast(res.data['message'])
+            }
+        }
+    }
+</script>

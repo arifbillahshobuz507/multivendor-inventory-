@@ -28,6 +28,7 @@
             })
             hideLoader()
             if(res.status===200 && res.data['status']==='success'){
+                sessionStorage.clear();
                 successToast(res.data['message'])
                 window.location.href='/reset-password'
             } else {
